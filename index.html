@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Miuw's Kitchen – Restoran Terbaik</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<!-- ===== HEADER (semantik: <header>) ===== -->
+<header>
+  <div class="header-inner">
+    <div class="logo">🌸 <span>Miuw's</span> Kitchen</div>
+    <!-- ===== NAV (semantik: <nav>) ===== -->
+    <nav>
+      <ul>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#dynamic-menu">Kelola Menu</a></li>
+        <li><a href="#about">Tentang</a></li>
+        <li><a href="#register">Daftar</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<!-- ===== HERO ===== -->
+<div class="hero">
+  <h1>Selamat Datang di<br><em>Miuw's Kitchen</em> 🌸</h1>
+  <p>Sajian penuh cinta dengan cita rasa autentik. Nikmati hidangan istimewa dalam suasana yang hangat dan menyenangkan.</p>
+  <a href="#menu" class="btn">Lihat Menu Kami</a>
+  &nbsp;
+  <a href="#register" class="btn btn-outline">Daftar Sekarang</a>
+</div>
+
+<!-- ===== MAIN (semantik: <main>) ===== -->
+<main>
+
+  <!-- ===== SECTION MENU KARTU (CPMK-1 & 2 | semantik: <section>) ===== -->
+  <section id="menu">
+    <h2 class="section-title">Menu Unggulan</h2>
+    <p class="section-sub">Pilihan terbaik dari dapur Miuw's Kitchen</p>
+    <div class="card-grid">
+
+      <article class="card">
+        <div class="card-img">🍜</div>
+        <div class="card-body">
+          <h3>Mie Miuw Spesial <span class="badge">Best Seller</span></h3>
+          <p>Mie kenyal dengan kuah kaldu sapi gurih, topping telur setengah matang & chashu.</p>
+          <div class="card-price">Rp 45.000</div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-img">🍱</div>
+        <div class="card-body">
+          <h3>Bento Miuw Pink <span class="badge">New</span></h3>
+          <p>Nasi putih pulen, ayam teriyaki, salad segar, dan sup miso hangat.</p>
+          <div class="card-price">Rp 55.000</div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-img">🧁</div>
+        <div class="card-body">
+          <h3>Cupcake Strawberry</h3>
+          <p>Cupcake lembut dengan frosting buttercream stroberi, topping sprinkle warna-warni.</p>
+          <div class="card-price">Rp 28.000</div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-img">🥤</div>
+        <div class="card-body">
+          <h3>Pink Lemonade Miuw <span class="badge">Fav</span></h3>
+          <p>Minuman segar lemon dengan sirup raspberry dan es batu kristal.</p>
+          <div class="card-price">Rp 22.000</div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ===== SECTION MENU DINAMIS (CPMK-5 | semantik: <section>) ===== -->
+  <section id="dynamic-menu">
+    <h2 class="section-title">Kelola Menu Dinamis</h2>
+    <p class="section-sub">Tambah atau hapus item menu secara langsung tanpa reload halaman</p>
+
+    <div class="dynamic-controls">
+      <div class="field">
+        <label for="d-emoji">Emoji</label>
+        <input type="text" id="d-emoji" maxlength="2" value="🍕" placeholder="🍕"/>
+      </div>
+      <div class="field">
+        <label for="d-name">Nama Menu</label>
+        <input type="text" id="d-name" placeholder="Contoh: Pasta Rosa"/>
+      </div>
+      <div class="field">
+        <label for="d-desc">Deskripsi</label>
+        <input type="text" id="d-desc" placeholder="Deskripsi singkat..."/>
+      </div>
+      <div class="field">
+        <label for="d-price">Harga (Rp)</label>
+        <input type="number" id="d-price" placeholder="35000" min="1000"/>
+      </div>
+      <button class="btn" onclick="addItem()">+ Tambah</button>
+    </div>
+
+    <div id="dynamic-list"></div>
+  </section>
+
+  <!-- ===== SECTION ABOUT (semantik: <section>) ===== -->
+  <section id="about">
+    <div class="about-inner">
+      <h2>✨ Cerita Miuw's Kitchen</h2>
+      <p>Didirikan dengan penuh kasih sayang pada 2020, Miuw's Kitchen hadir untuk membawa kebahagiaan di setiap suapan. Kami percaya makanan bukan hanya soal rasa — tapi soal kenangan indah yang tercipta bersama orang-orang terkasih. 🌸</p>
+    </div>
+  </section>
+
+  <!-- ===== SECTION REGISTER (CPMK-3 & 4 | semantik: <section>) ===== -->
+  <section id="register">
+    <h2 class="section-title">Daftar Member</h2>
+    <p class="section-sub">Bergabunglah dan nikmati berbagai keuntungan eksklusif</p>
+    <div class="form-wrap">
+      <form id="regForm" novalidate>
+        <div class="form-grid">
+
+          <!-- 1. TEXT -->
+          <div class="form-group">
+            <label for="nama">Nama Lengkap</label>
+            <input type="text" id="nama" placeholder="Nama kamu..."/>
+            <span class="error-msg" id="err-nama"></span>
+          </div>
+
+          <!-- 2. NUMBER (telepon) -->
+          <div class="form-group">
+            <label for="telp">Nomor Telepon</label>
+            <input type="number" id="telp" placeholder="081234567890" min="1"/>
+            <span class="error-msg" id="err-telp"></span>
+          </div>
+
+          <!-- 3. EMAIL -->
+          <div class="form-group full">
+            <label for="email">Email</label>
+            <input type="email" id="email" placeholder="email@contoh.com"/>
+            <span class="error-msg" id="err-email"></span>
+          </div>
+
+          <!-- 4. PASSWORD -->
+          <div class="form-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" placeholder="Min. 6 karakter" minlength="6"/>
+            <span class="error-msg" id="err-password"></span>
+          </div>
+
+          <!-- 5. SELECT -->
+          <div class="form-group">
+            <label for="kota">Kota Asal</label>
+            <select id="kota">
+              <option value="">-- Pilih Kota --</option>
+              <option>Jakarta</option>
+              <option>Bandung</option>
+              <option>Surabaya</option>
+              <option>Yogyakarta</option>
+              <option>Medan</option>
+              <option>Lainnya</option>
+            </select>
+            <span class="error-msg" id="err-kota"></span>
+          </div>
+
+          <!-- 6. RADIO -->
+          <div class="form-group full">
+            <label>Jenis Kelamin</label>
+            <div class="radio-group">
+              <label><input type="radio" name="gender" value="Perempuan" checked/> Perempuan</label>
+              <label><input type="radio" name="gender" value="Laki-laki"/> Laki-laki</label>
+              <label><input type="radio" name="gender" value="Lainnya"/> Lainnya</label>
+            </div>
+          </div>
+
+          <!-- 7. CHECKBOX -->
+          <div class="form-group full">
+            <div class="checkbox-group">
+              <input type="checkbox" id="setuju"/>
+              <label for="setuju">Saya menyetujui <a href="#">syarat &amp; ketentuan</a> Miuw's Kitchen</label>
+            </div>
+            <span class="error-msg" id="err-setuju"></span>
+          </div>
+
+        </div><!-- end form-grid -->
+        <div class="form-footer">
+          <button type="submit" class="btn">Daftar Sekarang 🌸</button>
+        </div>
+        <div id="reg-success">🎉 Selamat! Kamu berhasil bergabung dengan Miuw's Kitchen!</div>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<!-- ===== FOOTER (semantik: <footer>) ===== -->
+<footer>
+  <p><strong>🌸 Miuw's Kitchen</strong></p>
+  <p>Jl. Bunga Sakura No. 12, Jakarta Selatan &nbsp;|&nbsp; ☎ 0812-3456-7890</p>
+  <p>Senin – Minggu: 09.00 – 22.00 WIB</p>
+  <p style="margin-top:0.8rem; opacity:0.7;">© 2024 Miuw's Kitchen. Dibuat dengan 💗 penuh cinta.</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
